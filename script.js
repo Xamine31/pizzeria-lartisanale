@@ -31,30 +31,19 @@ const pizzas = [
   {name:'Thon persillade',type:'rouge',price:13,ingredients:'Oignons confits, thon, persillade'},
   {name:'Di Buffala',type:'rouge',price:13,ingredients:'Tomate, salade, jambon de dinde, parmesan, tomate, pesto, mozzarella fraîche italienne'}
 ];
-const grid = document.getElementById('pizza-grid');
-const filters = document.querySelectorAll('.filter');
-const formatPrice = n => `${n.toFixed(2).replace('.', ',')} €`;
-function renderPizzas(filter='all') {
-  const entries = pizzas.filter(p => filter === 'all' || p.type === filter);
-  document.getElementById('pizza-count').textContent = `${entries.length} pizzas`;
-  grid.innerHTML = entries.map(p => `<article class="pizza-card"><div class="pizza-top"><span class="pizza-type ${p.type}">${p.type === 'blanche' ? 'SAUCE BLANCHE' : 'SAUCE ROUGE'}</span>${p.tag ? `<span class="pizza-tag">${p.tag}</span>` : ''}</div><h3>${p.name}</h3><p>${p.ingredients}</p><div class="pizza-bottom"><strong>${formatPrice(p.price)}</strong></div></article>`).join('');
+
+const grid=document.getElementById('pizza-grid');
+if(grid){
+ const buttons=[...document.querySelectorAll('.filter')], count=document.getElementById('pizza-count'), search=document.getElementById('pizza-search'), clear=document.getElementById('clear-search'), empty=document.getElementById('no-results');
+ const params=new URLSearchParams(location.search); let active=['blanche','rouge'].includes(params.get('type'))?params.get('type'):'all';
+ const formatPrice=n=>n.toFixed(2).replace('.',',')+' €';
+ const render=()=>{const q=(search.value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const found=pizzas.filter(p=>(active==='all'||p.type===active)&&(`${p.name} ${p.ingredients}`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)));
+ grid.innerHTML=found.map(p=>`<article class="pizza-card"><div class="pizza-top"><span class="pizza-type ${p.type}">${p.type==='blanche'?'SAUCE BLANCHE':'SAUCE ROUGE'}</span>${p.tag?`<span class="pizza-tag">${p.tag}</span>`:''}</div><h3>${p.name}</h3><p>${p.ingredients}</p><div class="pizza-bottom"><strong>${formatPrice(p.price)}</strong></div></article>`).join('');count.textContent=`${found.length} pizza${found.length>1?'s':''}`;empty.hidden=found.length!==0;clear.hidden=!q;buttons.forEach(b=>{b.classList.toggle('active',b.dataset.filter===active);b.setAttribute('aria-pressed',String(b.dataset.filter===active));});};
+ buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;const u=new URL(location.href);if(active==='all')u.searchParams.delete('type');else u.searchParams.set('type',active);history.replaceState(null,'',u);render();}));search.addEventListener('input',render);clear.addEventListener('click',()=>{search.value='';render();search.focus()});document.getElementById('reset-filters').addEventListener('click',()=>{active='all';search.value='';render()});render();
 }
-filters.forEach(btn => btn.addEventListener('click', () => {
-  filters.forEach(b => {b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
-  renderPizzas(btn.dataset.filter);
-}));
-renderPizzas();
-const toggle = document.getElementById('menu-toggle');
-const nav = document.getElementById('navigation');
-toggle.addEventListener('click',()=>{const isOpen=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(isOpen));toggle.setAttribute('aria-label',isOpen?'Fermer le menu':'Ouvrir le menu');});
-function closeMobileMenu(){
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-label','Ouvrir le menu');
-}
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobileMenu));
-document.addEventListener('keydown', e=>{if(e.key==='Escape')closeMobileMenu();});
-document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))closeMobileMenu();});
-window.addEventListener('resize',()=>{if(window.innerWidth>850)closeMobileMenu();});
-document.getElementById('year').textContent = new Date().getFullYear();
-if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');obs.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+const toggle=document.getElementById('menu-toggle'), nav=document.getElementById('navigation');
+function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Ouvrir le menu');}
+toggle.addEventListener('click',()=>{let on=!nav.classList.contains('open');nav.classList.toggle('open',on);toggle.setAttribute('aria-expanded',String(on));toggle.setAttribute('aria-label',on?'Fermer le menu':'Ouvrir le menu');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu();});window.addEventListener('resize',()=>{if(innerWidth>850)closeMenu();});
+document.getElementById('year').textContent=new Date().getFullYear();
+if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));

@@ -1,34 +1,21 @@
-# Pizzeria L’Artisanale — Site officiel (projet)
+# Pizzeria L’Artisanale — site multipages
 
-Site statique responsive, optimisé pour mobile et prêt pour GitHub Pages. Aucune installation de Node.js ni de base de données requise.
+Site vitrine responsive, statique et compatible GitHub Pages.
 
-## Publier avec GitHub Pages
+## Pages
+- `index.html` — Accueil
+- `carte.html` — Carte des pizzas avec filtres et recherche
+- `savoir-faire.html` — Savoir-faire
+- `contact.html` — Adresse et itinéraire
 
-1. Créez un dépôt GitHub, par exemple `pizzeria-lartisanale`.
-2. Importez le **contenu** de ce dossier à la racine du dépôt (index.html, styles.css, script.js, assets/).
-3. Dans **Settings → Pages**, sous **Build and deployment**, choisissez **Deploy from a branch**, puis `main` et `/(root)`.
-4. L’adresse devrait ressembler à `https://votre-pseudo.github.io/pizzeria-lartisanale/`.
+## Mise en ligne
+1. Décompresser le ZIP.
+2. Mettre **le contenu du dossier** à la racine d’un dépôt GitHub.
+3. Dans **Settings → Pages**, choisir **Deploy from a branch → main → / (root)**.
 
-## Modifier le site
+Le site fonctionne sans serveur et sans installation. La police Google Fonts exige une connexion internet. Les liens internes sont relatifs pour fonctionner également dans un dépôt GitHub Pages.
 
-- `index.html` : textes, sections, liens et coordonnées.
-- `styles.css` : couleurs, mise en page et responsive.
-- `script.js` : recettes, prix et filtres du menu.
-- `assets/logo-artisanale.svg` : logo redessiné en vectoriel à partir de la photo fournie.
-- `assets/pizza-four.webp` : visuel de pizza adapté de la maquette générée.
+## À vérifier avant publication
+Vérifier prix/recettes de la carte et les informations horaires. Aucun téléphone ni horaire incertain n’a été inventé.
 
-## Corrections de la version mobile
-
-- Navigation mobile optimisée (bouton tactile, fermeture au clic, à Échap et après sélection).
-- Boutons, filtres et cartes de pizzas réorganisés pour les petits écrans.
-- Hero et promotion repositionnés pour ne pas gêner la lecture.
-- Espacements ajustés sur mobile et tablette, sans défilement horizontal.
-- Section et bouton du menu en photo retirés.
-
-## À vérifier avant mise en ligne
-
-- La carte et les prix ont été retranscrits depuis une photo à faible définition : relire soigneusement les noms, ingrédients, prix et l'offre promotionnelle.
-- Les horaires sont volontairement non indiqués, car les annuaires publics présentent des horaires contradictoires.
-- Aucun numéro de téléphone n'est indiqué afin de ne pas attribuer à tort un numéro à la pizzeria.
-- L'illustration de carte stylisée ne constitue pas une carte géographique exacte : le bouton dirige vers le lien Google Maps fourni.
-- Ce site ne prend pas de commandes ni de paiements en ligne.
+Le menu papier en photo, sa section et son bouton ne sont pas présents.
