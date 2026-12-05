@@ -47,3 +47,8 @@ toggle.addEventListener('click',()=>{let on=!nav.classList.contains('open');nav.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu();});window.addEventListener('resize',()=>{if(innerWidth>850)closeMenu();});
 document.getElementById('year').textContent=new Date().getFullYear();
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+
+
+// La carte est chargée uniquement après une action de l'utilisateur.
+const mapButton=document.getElementById('load-map');
+if(mapButton){mapButton.addEventListener('click',()=>{const mount=document.getElementById('map-embed');const frame=document.createElement('iframe');frame.title='Plan Google Maps de la Pizzeria L’Artisanale';frame.loading='lazy';frame.referrerPolicy='no-referrer-when-downgrade';frame.allowFullscreen=true;frame.src='https://www.google.com/maps?q='+encodeURIComponent('33 boulevard de Saint-Loup, 13010 Marseille, France')+'&output=embed';mount.append(frame);mount.hidden=false;mapButton.closest('.map-initial').hidden=true;});}

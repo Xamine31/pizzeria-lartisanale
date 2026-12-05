@@ -1,21 +1,13 @@
 # Pizzeria L’Artisanale — site multipages
 
-Site vitrine responsive, statique et compatible GitHub Pages.
+Site statique compatible GitHub Pages : `index.html`, `carte.html`, `savoir-faire.html`, `contact.html`, `styles.css`, `script.js`, `assets/`.
 
-## Pages
-- `index.html` — Accueil
-- `carte.html` — Carte des pizzas avec filtres et recherche
-- `savoir-faire.html` — Savoir-faire
-- `contact.html` — Adresse et itinéraire
+## Déploiement
+Déposer tous les fichiers à la racine du dépôt. Puis Settings → Pages → Deploy from a branch → main / (root).
 
-## Mise en ligne
-1. Décompresser le ZIP.
-2. Mettre **le contenu du dossier** à la racine d’un dépôt GitHub.
-3. Dans **Settings → Pages**, choisir **Deploy from a branch → main → / (root)**.
+## Contenu
+Quatre pages responsive, recherche et filtres sur les pizzas, logo vectoriel, commande téléphonique `06 41 41 67 47`, accès Google Maps, carte intégrée chargée au clic.
 
-Le site fonctionne sans serveur et sans installation. La police Google Fonts exige une connexion internet. Les liens internes sont relatifs pour fonctionner également dans un dépôt GitHub Pages.
+La mention livraison et le numéro sont repris du site de référence fourni : vérifier leur exactitude avant une mise en ligne officielle. Ne pas publier de plages horaires sans validation, car les sources consultées divergent.
 
-## À vérifier avant publication
-Vérifier prix/recettes de la carte et les informations horaires. Aucun téléphone ni horaire incertain n’a été inventé.
-
-Le menu papier en photo, sa section et son bouton ne sont pas présents.
+La section « menu en photo » et son bouton ne sont pas présents. Aucun faux avis ni formulaire de commande fictif n’est ajouté.
